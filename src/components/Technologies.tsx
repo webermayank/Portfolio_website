@@ -1,218 +1,182 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 
-const techGroups = [
+interface TechItem {
+  name: string;
+  projectUsage: string;
+  architectureDetail: string;
+}
+
+const SKILL_GROUPS: {
+  category: string;
+  items: TechItem[];
+}[] = [
   {
-    label: 'Languages',
+    category: 'Languages',
     items: [
-      { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
-      { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
-      { name: 'Python',     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
-      { name: 'Java',       icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg' },
-      { name: 'HTML5',      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg' },
-      { name: 'CSS3',       icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg' },
+      { name: 'TypeScript', projectUsage: 'Olive, Trakx', architectureDetail: 'End-to-end strict typing across NestJS controllers, Prisma entities, and frontend client contracts.' },
+      { name: 'Python', projectUsage: 'ParkSense AI, eVakeel, Felion', architectureDetail: 'FastAPI microservices, geospatial data wrangling, and RAG NLP pipeline engineering.' },
+      { name: 'Java', projectUsage: 'Competitive Programming', architectureDetail: 'Core algorithms, concurrent structures, and high-performance competitive programming.' },
+      { name: 'JavaScript (ES6+)', projectUsage: 'SyncPad AI, WebHisExt', architectureDetail: 'Async event loop, Node.js runtimes, WebSockets, and Chrome Extensions APIs.' },
+      { name: 'SQL', projectUsage: 'Olive, Trakx, ParkSense AI', architectureDetail: 'Complex relational schemas, geospatial queries, indexes, and transactions.' },
     ],
   },
   {
-    label: 'Frontend',
+    category: 'Backend & APIs',
     items: [
-      { name: 'React',        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
-      { name: 'Next.js',      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg' },
-      { name: 'Tailwind CSS', icon: 'https://upload.wikimedia.org/wikipedia/commons/d/d5/Tailwind_CSS_Logo.svg' },
-      { name: 'Redux',        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg' },
-      { name: 'Angular',      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg' },
-      { name: 'Material UI',  icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg' },
+      { name: 'NestJS', projectUsage: 'Olive — Together', architectureDetail: 'Enterprise-grade modular architecture with dependency injection, guards, and WebSocket gateways.' },
+      { name: 'Node.js & Express', projectUsage: 'Trakx, SyncPad AI, Felion', architectureDetail: 'Event-driven asynchronous REST services, multipart file streaming, and authentication middleware.' },
+      { name: 'FastAPI', projectUsage: 'ParkSense AI', architectureDetail: 'Asynchronous high-throughput Python API serving sub-200ms spatial analytics endpoints.' },
+      { name: 'WebSockets', projectUsage: 'Olive — Together', architectureDetail: 'Low-latency bidirectional socket gateways for real-time messaging.' },
+      { name: 'REST API Design', projectUsage: 'All Projects', architectureDetail: 'Contract-first API design, idempotent mutations, status codes, and rate limiting.' },
     ],
   },
   {
-    label: 'Backend',
+    category: 'Databases & Cache',
     items: [
-      { name: 'Node.js',    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
-      { name: 'Express.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg' },
-      { name: 'FastAPI',    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg' },
-      { name: 'GraphQL',    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg' },
-      { name: 'TensorFlow', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg' },
-      { name: 'Supabase',   icon: 'https://avatars.githubusercontent.com/u/54469796?s=200&v=4' },
+      { name: 'PostgreSQL', projectUsage: 'Olive, Trakx', architectureDetail: 'Relational data modeling, ACID transactions, and Neon serverless connection pooling.' },
+      { name: 'Redis', projectUsage: 'Olive (Upstash), Trakx', architectureDetail: 'Distributed Pub/Sub message broker, presence states, and ephemeral session caching.' },
+      { name: 'Prisma ORM', projectUsage: 'Olive, Trakx', architectureDetail: 'Type-safe query construction, automated migrations, and schema normalization.' },
+      { name: 'MongoDB', projectUsage: 'Document Stores', architectureDetail: 'Schema-free hierarchical document storage and aggregation pipelines.' },
+      { name: 'Firebase / Firestore', projectUsage: 'Felion', architectureDetail: 'Real-time document sync, security rules, and serverless persistence for AI chats.' },
     ],
   },
   {
-    label: 'Database',
+    category: 'Cloud & Infrastructure',
     items: [
-      { name: 'PostgreSQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
-      { name: 'MongoDB',    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg' },
-      { name: 'MySQL',      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg' },
-      { name: 'Redis',      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg' },
-      { name: 'Firebase',   icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg' },
-      { name: 'SQLite',     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg' },
+      { name: 'Docker', projectUsage: 'Olive, Felion', architectureDetail: 'Multi-stage container builds ensuring reproducible local and cloud deployment targets.' },
+      { name: 'Google Cloud Run', projectUsage: 'Olive, Felion', architectureDetail: 'Serverless container orchestration with auto-scaling, revision control, and secret management.' },
+      { name: 'Vertex AI (Gemini)', projectUsage: 'Felion', architectureDetail: 'Integrating LLMs, prompt conditioning, and conversational context pipelines in production.' },
+      { name: 'GitHub Actions', projectUsage: 'Olive, Upstream Repos', architectureDetail: 'Automated test suites, linter gates, and deployment pipelines to cloud targets.' },
+      { name: 'AWS (S3 & EC2)', projectUsage: 'SyncPad AI', architectureDetail: 'Direct multipart file uploads to S3, IAM permission policies, and EC2 host setups.' },
     ],
   },
   {
-    label: 'DevOps & Cloud',
+    category: 'Frontend',
     items: [
-      { name: 'AWS',     icon: 'https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg' },
-      { name: 'Docker',  icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg' },
-      { name: 'Git',     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg' },
-      { name: 'Vercel',  icon: 'https://assets.vercel.com/image/upload/front/favicon/vercel/180x180.png' },
-      { name: 'Linux',   icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg' },
-      { name: 'Netlify', icon: 'https://www.netlify.com/v3/img/components/logomark.png' },
+      { name: 'React.js', projectUsage: 'Portfolio, Olive Web, Felion', architectureDetail: 'Custom hooks, state normalization, component composition, and virtual DOM tuning.' },
+      { name: 'Next.js', projectUsage: 'Production Frontends', architectureDetail: 'Server-side rendering, incremental static generation, and optimized client bundles.' },
+      { name: 'Tailwind CSS', projectUsage: 'All Interfaces', architectureDetail: 'Utility-first responsive layouts, custom theme tokens, and near-black acid palettes.' },
+      { name: 'Mapbox / Leaflet', projectUsage: 'ParkSense AI, Olive', architectureDetail: 'Interactive geospatial tile layers, spatial heatmap rendering, and cluster overlays.' },
+    ],
+  },
+  {
+    category: 'System Engineering',
+    items: [
+      { name: 'System Architecture', projectUsage: 'Olive, Trakx, ParkSense AI', architectureDetail: 'Designing decoupled microservices, database normalization, and fault-tolerant APIs.' },
+      { name: 'Auth & RBAC', projectUsage: 'Olive — Together', architectureDetail: 'Dual JWT token rotation (Access + Refresh), Passport.js, and granular permission guards.' },
+      { name: 'Real-Time Event Systems', projectUsage: 'Olive — Together', architectureDetail: 'Event-driven architectures using Redis channels, WebSocket rooms, and socket broadcast.' },
+      { name: 'Performance Profiling', projectUsage: 'Merged PR #731, #793', architectureDetail: 'Dependency graph trimming, memory leak analysis, and cold-start startup optimization.' },
     ],
   },
 ];
 
-const TechItem = ({
-  name,
-  icon,
-  index,
-}: {
-  name: string;
-  icon: string;
-  index: number;
-}) => {
-  const [imgError, setImgError] = React.useState(false);
+const Technologies: React.FC = () => {
+  const [inspectedTech, setInspectedTech] = useState<TechItem>(SKILL_GROUPS[0].items[0]);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.3, delay: index * 0.04 }}
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        gap: '0.4rem',
-        cursor: 'default',
-      }}
-    >
-      <div
-        className="card-base"
-        style={{
-          width: '48px',
-          height: '48px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          borderRadius: '10px',
-          transition: 'border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease',
-          flexShrink: 0,
-        }}
-        onMouseEnter={e => {
-          const el = e.currentTarget as HTMLDivElement;
-          el.style.borderColor = 'var(--brand)';
-          el.style.transform = 'translateY(-3px) scale(1.05)';
-          el.style.boxShadow = 'var(--shadow-md)';
-        }}
-        onMouseLeave={e => {
-          const el = e.currentTarget as HTMLDivElement;
-          el.style.borderColor = 'var(--border)';
-          el.style.transform = 'translateY(0) scale(1)';
-          el.style.boxShadow = 'var(--shadow-sm)';
-        }}
-      >
-        {!imgError ? (
-          <img
-            src={icon}
-            alt={name}
-            style={{ width: '26px', height: '26px', objectFit: 'contain' }}
-            onError={() => setImgError(true)}
-          />
-        ) : (
-          <span
-            style={{
-              fontWeight: 700,
-              fontSize: '0.8rem',
-              color: 'var(--brand)',
-            }}
-          >
-            {name.charAt(0)}
-          </span>
-        )}
-      </div>
-      <span
-        style={{
-          fontSize: '0.65rem',
-          fontWeight: 500,
-          color: 'var(--text-muted)',
-          letterSpacing: '0.01em',
-          textAlign: 'center',
-          lineHeight: 1.2,
-        }}
-      >
-        {name}
-      </span>
-    </motion.div>
-  );
-};
+    <section id="technologies" className="section-container border-t border-white/8">
 
-const Technologies = () => {
-  return (
-    <section id="technologies" className="section-container">
+      {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
         viewport={{ once: true }}
-        style={{ marginBottom: '3rem' }}
+        transition={{ duration: 0.5 }}
+        className="mb-12"
       >
-        <span className="section-label">Tech Stack</span>
-        <h2 className="section-title">Technologies I work with</h2>
+        <span className="section-label">Skills</span>
+        <h2 className="section-title">Engineering Capabilities</h2>
         <p className="section-subtitle">
-          A curated set of tools and frameworks I use to build reliable, scalable systems.
+          Technologies chosen for reliability, scale, and performance.
+          Select any skill to see how it is applied in production.
         </p>
       </motion.div>
 
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '2.5rem',
-        }}
-      >
-        {techGroups.map((group, gi) => (
-          <div key={group.label}>
-            {/* Group label */}
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.75rem',
-                marginBottom: '1rem',
-              }}
+      {/* Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        {/* Left: Skills matrix */}
+        <div className="lg:col-span-8 space-y-5">
+          {SKILL_GROUPS.map((group, gi) => (
+            <motion.div
+              key={group.category}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: gi * 0.05 }}
+              className="card p-5"
             >
-              <span
-                style={{
-                  fontSize: '0.72rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
-                  color: 'var(--text-muted)',
-                }}
-              >
-                {group.label}
+              {/* Group header */}
+              <div className="text-xs font-semibold text-[#F5F5F5] tracking-wide mb-3 pb-2 border-b border-white/7">
+                {group.category}
+              </div>
+
+              {/* Skill pills */}
+              <div className="flex flex-wrap gap-2">
+                {group.items.map(tech => {
+                  const isSelected = inspectedTech.name === tech.name;
+                  return (
+                    <button
+                      key={tech.name}
+                      onClick={() => setInspectedTech(tech)}
+                      className={`text-xs px-3 py-1.5 transition-all duration-200 border rounded-sm ${
+                        isSelected
+                          ? 'bg-[#B6FF00] text-black font-semibold border-[#B6FF00]'
+                          : 'bg-transparent text-[#A0A0A0] border-white/8 hover:border-white/20 hover:text-[#F5F5F5]'
+                      }`}
+                    >
+                      {tech.name}
+                    </button>
+                  );
+                })}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Right: Inspector */}
+        <div className="lg:col-span-4 lg:sticky lg:top-24">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
+            className="card p-6"
+          >
+            <div className="mb-4 pb-4 border-b border-white/7">
+              <span className="text-[10px] text-[#555555] uppercase tracking-wide block mb-1">
+                Selected
               </span>
-              <div style={{ flex: 1, height: '1px', backgroundColor: 'var(--border)' }} />
+              <h3 className="font-display text-xl font-bold text-[#F5F5F5]">
+                {inspectedTech.name}
+              </h3>
             </div>
 
-            {/* Icons grid */}
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(64px, 1fr))',
-                gap: '0.75rem',
-              }}
-            >
-              {group.items.map((tech, ti) => (
-                <TechItem
-                  key={tech.name}
-                  name={tech.name}
-                  icon={tech.icon}
-                  index={gi * 8 + ti}
-                />
-              ))}
+            <div className="space-y-4">
+              <div>
+                <span className="text-[10px] text-[#555555] uppercase tracking-wide block mb-1.5">
+                  Used in
+                </span>
+                <div className="text-sm text-[#B6FF00] font-medium">
+                  {inspectedTech.projectUsage}
+                </div>
+              </div>
+
+              <div>
+                <span className="text-[10px] text-[#555555] uppercase tracking-wide block mb-1.5">
+                  Role & Impact
+                </span>
+                <p className="text-sm text-[#A0A0A0] leading-relaxed">
+                  {inspectedTech.architectureDetail}
+                </p>
+              </div>
             </div>
-          </div>
-        ))}
+          </motion.div>
+        </div>
+
       </div>
+
     </section>
   );
 };

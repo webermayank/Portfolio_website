@@ -1,122 +1,105 @@
-import React, { useState, useEffect } from 'react';
-import { ArrowUp, Heart, Code2 } from 'lucide-react';
+import React from 'react';
+import { ArrowUp, Github, Linkedin, Twitter, FileText } from 'lucide-react';
 
-const Footer = () => {
+const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
-  const [showTop, setShowTop] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 300);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
-    <>
-      <footer
-        style={{
-          borderTop: '1px solid var(--border)',
-          backgroundColor: 'var(--surface)',
-          padding: '1.5rem 0',
-        }}
-      >
-        <div
-          style={{
-            maxWidth: '1100px',
-            margin: '0 auto',
-            padding: '0 1.5rem',
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '0.75rem',
-          }}
-        >
-          {/* Left */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: '26px',
-                height: '26px',
-                borderRadius: '6px',
-                backgroundColor: 'var(--brand)',
-                color: '#fff',
-                fontWeight: 700,
-                fontSize: '0.65rem',
-                letterSpacing: '-0.02em',
-                flexShrink: 0,
-              }}
+    <footer className="border-t border-white/8 bg-[#080808] py-12 text-white/50 text-xs">
+      <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
+        
+        {/* Left Branding */}
+        <div className="flex items-center gap-3">
+          <div className="w-7 h-7 bg-[#B6FF00] text-black font-bold flex items-center justify-center text-xs tracking-tight rounded-sm">
+            MV
+          </div>
+          <div>
+            <div className="text-white font-medium text-sm tracking-tight">
+              Mayank Verma
+            </div>
+            <div className="text-[11px] text-white/40">
+              Full Stack & Systems Developer · IIIT Bhopal
+            </div>
+          </div>
+        </div>
+
+        {/* Center Nav / Statement */}
+        <div className="flex items-center gap-6 text-xs text-white/50">
+          <a href="#projects" className="hover:text-white transition-colors">Projects</a>
+          <a href="#coding-profiles" className="hover:text-white transition-colors">Profiles</a>
+          <a href="#open-source" className="hover:text-white transition-colors">Open Source</a>
+          <a href="#about" className="hover:text-white transition-colors">About</a>
+        </div>
+
+        {/* Right Links & Back to Top */}
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5">
+            <a
+              href="https://github.com/webermayank"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 rounded bg-white/[0.03] border border-white/8 hover:border-white/20 hover:text-white transition-colors"
+              aria-label="GitHub"
             >
-              MV
-            </span>
-            <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-              © {currentYear} Mayank Verma
-            </span>
+              <Github size={14} />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/mayank-kumar-verma-17a5b72a2/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 rounded bg-white/[0.03] border border-white/8 hover:border-white/20 hover:text-white transition-colors"
+              aria-label="LinkedIn"
+            >
+              <Linkedin size={14} />
+            </a>
+            <a
+              href="https://x.com/MayankV0611"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 rounded bg-white/[0.03] border border-white/8 hover:border-white/20 hover:text-white transition-colors"
+              aria-label="Twitter / X"
+            >
+              <Twitter size={14} />
+            </a>
+            <a
+              href="/resume24.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 rounded bg-white/[0.03] border border-white/8 hover:border-white/20 hover:text-white transition-colors"
+              aria-label="Resume"
+              title="Resume PDF"
+            >
+              <FileText size={14} />
+            </a>
           </div>
 
-          {/* Center */}
-          <span
-            style={{
-              fontSize: '0.74rem',
-              color: 'var(--text-muted)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.3rem',
-            }}
+          <button
+            onClick={scrollToTop}
+            className="p-2 rounded bg-white/[0.03] border border-white/8 hover:border-white/20 hover:text-white transition-colors flex items-center gap-1.5 ml-2"
+            title="Return to top"
+            aria-label="Return to top"
           >
-            Built with <Heart size={11} style={{ color: '#f43f5e', flexShrink: 0 }} strokeWidth={2} /> and{' '}
-            <Code2 size={11} style={{ color: 'var(--brand)', flexShrink: 0 }} strokeWidth={2} />
-            {' '}using React + TypeScript
-          </span>
-
-          {/* Right */}
-          <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
-            All rights reserved.
-          </span>
+            <ArrowUp size={13} />
+            <span className="text-[11px] hidden sm:inline">Top</span>
+          </button>
         </div>
-      </footer>
 
-      {/* Back to top */}
-      {showTop && (
-        <button
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          aria-label="Back to top"
-          style={{
-            position: 'fixed',
-            bottom: '1.5rem',
-            right: '1.5rem',
-            width: '36px',
-            height: '36px',
-            borderRadius: '8px',
-            border: '1px solid var(--border)',
-            backgroundColor: 'var(--surface)',
-            color: 'var(--text-secondary)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            cursor: 'pointer',
-            boxShadow: 'var(--shadow-md)',
-            transition: 'border-color 0.2s ease, color 0.2s ease, transform 0.15s ease',
-            zIndex: 40,
-          }}
-          onMouseEnter={e => {
-            (e.currentTarget as HTMLButtonElement).style.borderColor = 'var(--brand)';
-            (e.currentTarget as HTMLButtonElement).style.color = 'var(--brand)';
-            (e.currentTarget as HTMLButtonElement).style.transform = 'translateY(-2px)';
-          }}
-          onMouseLeave={e => {
-            (e.currentTarget as HTMLButtonElement).style.borderColor = 'var(--border)';
-            (e.currentTarget as HTMLButtonElement).style.color = 'var(--text-secondary)';
-            (e.currentTarget as HTMLButtonElement).style.transform = 'translateY(0)';
-          }}
-        >
-          <ArrowUp size={14} strokeWidth={2} />
-        </button>
-      )}
-    </>
+      </div>
+
+      <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-[11px] text-white/35 gap-3">
+        <div>
+          © {currentYear} Mayank Verma. Designed with understated precision.
+        </div>
+        <div className="flex items-center gap-2 text-white/40">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#B6FF00]" />
+          <span>Open to opportunities</span>
+        </div>
+      </div>
+    </footer>
   );
 };
 

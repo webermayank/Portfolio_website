@@ -1,307 +1,206 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { GraduationCap, Briefcase, ExternalLink } from 'lucide-react';
+import { GraduationCap, Trophy, Award, ExternalLink, Code2, Users, CheckCircle2 } from 'lucide-react';
 
-interface TimelineItem {
-  id: number;
-  year: string;
-  title: string;
-  description: string;
-  type: 'education' | 'experience' | 'award' | 'Project';
-}
-
-const timelineData: TimelineItem[] = [
+const CP_PROFILES = [
   {
-    id: 1,
-    year: 'Dec 2025 – Present',
-    title: 'Trakx – Intelligent Financial Ledger & Expense Analytics',
-    description:
-      'Architecting a scalable personal finance platform that ingests bank SMS/UPI notifications and converts them into structured double-entry ledger records. Designing secure multi-account financial tracking with real-time categorization, analytics, and extensible ingestion pipelines — backed by Node.js + TypeScript, Prisma ORM, PostgreSQL, and Android (Kotlin) for SMS ingestion.',
-    type: 'experience',
+    platform: 'LeetCode',
+    title: 'Knight Badge',
+    rating: '1784 Rating · 600+ Solved',
+    meta: 'Top 5% Global',
+    href: 'https://leetcode.com/u/MayankVerma123/',
   },
   {
-    id: 2,
-    year: 'Apr 2023 – Apr 2025',
-    title: 'AI-Powered Youth Mental Wellness Platform',
-    description:
-      'Built a production-grade mental wellness platform supporting thousands of concurrent users with secure, low-latency APIs. Integrated AI-driven conversational intelligence for personalized emotional support, mood tracking, and crisis-aware routing — deployed on Google Cloud with Firebase and a privacy-first architecture.',
-    type: 'experience',
+    platform: 'CodeChef',
+    title: '4★ Rating',
+    rating: '1800+ Peak',
+    meta: 'Division 1 Competitor',
+    href: 'https://www.codechef.com/users/spry_trick_11',
   },
   {
-    id: 3,
-    year: '2023 – 2027',
-    title: 'B.Tech in Electronics & Communication Engineering',
-    description:
-      'Indian Institute of Information Technology, Bhopal (IIIT Bhopal). Focused on full-stack development, AI/ML, cloud computing, system design, and mobile application development.',
-    type: 'education',
+    platform: 'Codeforces',
+    title: 'Specialist',
+    rating: '1450+ Rating',
+    meta: 'Algorithmic Speed',
+    href: 'https://codeforces.com/profile/mayankkverma4',
   },
 ];
 
-const codingProfiles = [
-  { label: 'LeetCode',    href: 'https://leetcode.com/u/MayankVerma123/',     color: '#FFA116' },
-  { label: 'CodeChef',    href: 'https://www.codechef.com/users/spry_trick_11', color: '#F7941E' },
-  { label: 'Codeforces',  href: 'https://codeforces.com/profile/mayankkverma4', color: '#1F8ACB' },
+const ACHIEVEMENTS = [
+  {
+    title: 'Smart India Hackathon 2024 Finalist',
+    subtitle: 'National Geolocation Attendance System',
+    description:
+      'Led the engineering team that qualified for the national finals of SIH 2024, building an automated geolocation-based attendance tracking platform with tamper-proof geofencing.',
+    tag: 'National Finalist',
+  },
+  {
+    title: 'MUJ Hackathon — Round 3 Finalist',
+    subtitle: 'RAG-Powered AI Legal Companion (eVakeel)',
+    description:
+      'Designed and delivered a Retrieval-Augmented Generation legal research companion, advancing through rigorous multi-stage technical evaluations to Round 3.',
+    tag: 'Hackathon R3',
+  },
+  {
+    title: 'Web & Mentorship Lead — Axios Club',
+    subtitle: 'Technical Leadership at IIIT Bhopal',
+    description:
+      'Mentored 100+ junior developers through 1:1 debugging and architectural reviews. Delivered 4 workshops to 200+ engineering peers on full-stack web and microservices.',
+    tag: 'Campus Lead',
+  },
+  {
+    title: 'Google Cloud Arcade 2025 — 12+ Badges',
+    subtitle: 'Cloud Infrastructure & Vertex AI',
+    description:
+      'Completed 12+ hands-on skill badges covering Vertex AI, Cloud Run, BigQuery analytics, and Gemini API integration.',
+    tag: 'Cloud Certified',
+  },
 ];
 
-const About = () => {
+const About: React.FC = () => {
   return (
-    <section id="about" className="section-container">
+    <section id="about" className="section-container border-t border-white/8">
+
+      {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
         viewport={{ once: true }}
-        style={{ marginBottom: '3rem' }}
+        transition={{ duration: 0.5 }}
+        className="mb-12"
       >
-        <span className="section-label">About</span>
-        <h2 className="section-title">Background & Experience</h2>
+        <span className="section-label">Profile</span>
+        <h2 className="section-title">Education & Achievements</h2>
+        <p className="section-subtitle">
+          Rigorous theoretical foundations in computer science paired with building open-source
+          tools like Pathloom and Olive, competitive problem-solving, and national hackathon achievements.
+        </p>
       </motion.div>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          gap: '2rem',
-          alignItems: 'start',
-        }}
-      >
-        {/* Bio card */}
-        <motion.div
-          initial={{ opacity: 0, x: -16 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-        >
-          <div
-            className="card-base"
-            style={{ padding: '1.5rem', borderRadius: '12px' }}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        {/* Left: Education & Competitive Programming */}
+        <div className="lg:col-span-6 space-y-5">
+
+          {/* Education */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45 }}
+            className="card p-6"
           >
-            <h3
-              style={{
-                fontSize: '0.8rem',
-                fontWeight: 600,
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-                color: 'var(--text-muted)',
-                marginBottom: '1rem',
-              }}
-            >
-              Who I am
+            <div className="flex items-center gap-2 text-[#B6FF00] text-xs font-medium mb-4">
+              <GraduationCap size={14} />
+              <span>2023 – 2027</span>
+            </div>
+
+            <h3 className="font-display text-lg font-semibold text-[#F5F5F5] mb-0.5">
+              Indian Institute of Information Technology, Bhopal
             </h3>
+            <div className="text-sm text-[#A0A0A0] mb-4">B.Tech in Computer Science</div>
 
-            <p
-              style={{
-                fontSize: '0.9rem',
-                color: 'var(--text-secondary)',
-                lineHeight: 1.8,
-                marginBottom: '0.85rem',
-              }}
-            >
-              I'm a{' '}
-              <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>
-                full-stack engineer
-              </strong>{' '}
-              specialising in building intelligent, AI-powered applications that solve
-              real-world problems at scale.
+            <p className="text-sm text-[#A0A0A0] leading-relaxed mb-5">
+              Focusing on core systems engineering, data structures, cloud architectures, and applied AI.
+              Building scalable software grounded in computer science principles.
             </p>
 
-            <p
-              style={{
-                fontSize: '0.9rem',
-                color: 'var(--text-secondary)',
-                lineHeight: 1.8,
-                marginBottom: '0.85rem',
-              }}
-            >
-              Currently exploring{' '}
-              <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>
-                AI agents
-              </strong>{' '}
-              and how{' '}
-              <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>
-                fintech & infrastructure
-              </strong>{' '}
-              intersect to build the next generation of financial tools.
-            </p>
-
-            <p
-              style={{
-                fontSize: '0.9rem',
-                color: 'var(--text-secondary)',
-                lineHeight: 1.8,
-              }}
-            >
-              With expertise spanning system design, backend architecture, and frontend
-              engineering, I focus on seamless user experiences backed by robust,
-              scalable systems.
-            </p>
-
-            {/* Coding profiles */}
-            <div style={{ marginTop: '1.5rem' }}>
-              <p
-                style={{
-                  fontSize: '0.72rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  color: 'var(--text-muted)',
-                  marginBottom: '0.75rem',
-                }}
-              >
-                Competitive Programming
-              </p>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                {codingProfiles.map(p => (
-                  <a
-                    key={p.label}
-                    href={p.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      padding: '0.5rem 0.65rem',
-                      borderRadius: '7px',
-                      border: '1px solid var(--border)',
-                      backgroundColor: 'transparent',
-                      textDecoration: 'none',
-                      transition: 'background-color 0.15s ease, border-color 0.15s ease',
-                    }}
-                    onMouseEnter={e => {
-                      (e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'var(--surface-2)';
-                      (e.currentTarget as HTMLAnchorElement).style.borderColor = 'var(--border-hover)';
-                    }}
-                    onMouseLeave={e => {
-                      (e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'transparent';
-                      (e.currentTarget as HTMLAnchorElement).style.borderColor = 'var(--border)';
-                    }}
-                  >
-                    <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <span
-                        style={{
-                          width: '8px',
-                          height: '8px',
-                          borderRadius: '50%',
-                          backgroundColor: p.color,
-                          flexShrink: 0,
-                          display: 'inline-block',
-                        }}
-                      />
-                      <span
-                        style={{
-                          fontSize: '0.82rem',
-                          fontWeight: 500,
-                          color: 'var(--text-secondary)',
-                        }}
-                      >
-                        {p.label}
-                      </span>
-                    </span>
-                    <ExternalLink size={11} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
-                  </a>
+            <div className="border-t border-white/7 pt-4">
+              <span className="text-[10px] text-[#555555] uppercase tracking-wide block mb-2.5">
+                Relevant Coursework
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  'Data Structures & Algorithms',
+                  'System Design',
+                  'Operating Systems',
+                  'DBMS & SQL',
+                  'Computer Networks',
+                  'CI/CD Pipelines',
+                  'API Architecture',
+                ].map(course => (
+                  <span key={course} className="tech-tag">{course}</span>
                 ))}
               </div>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
 
-        {/* Timeline */}
-        <div style={{ position: 'relative' }}>
-          {/* Vertical line */}
-          <div
-            style={{
-              position: 'absolute',
-              left: '19px',
-              top: '24px',
-              bottom: '24px',
-              width: '1px',
-              backgroundColor: 'var(--border)',
-            }}
-          />
+          {/* Competitive Programming */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45, delay: 0.08 }}
+            className="card p-6"
+          >
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2 text-xs font-medium text-[#F5F5F5]">
+                <Code2 size={14} className="text-[#B6FF00]" />
+                Competitive Programming
+              </div>
+              <span className="text-xs text-[#555555]">600+ problems solved</span>
+            </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-            {timelineData.map((item, idx) => (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, x: 16 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.4, delay: idx * 0.1 }}
-                viewport={{ once: true }}
-                style={{ display: 'flex', gap: '1.25rem', alignItems: 'flex-start' }}
-              >
-                {/* Icon dot */}
-                <div
-                  style={{
-                    width: '38px',
-                    height: '38px',
-                    borderRadius: '10px',
-                    backgroundColor: 'var(--brand-subtle)',
-                    border: '1px solid var(--border)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
-                    zIndex: 1,
-                    position: 'relative',
-                  }}
+            <div className="space-y-2">
+              {CP_PROFILES.map(cp => (
+                <a
+                  key={cp.platform}
+                  href={cp.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between p-3 bg-[#0C0C0C] border border-white/7 hover:border-white/14 transition-all group rounded-sm"
                 >
-                  {item.type === 'education'
-                    ? <GraduationCap size={16} style={{ color: 'var(--brand)' }} strokeWidth={1.8} />
-                    : <Briefcase size={16} style={{ color: 'var(--brand)' }} strokeWidth={1.8} />
-                  }
-                </div>
+                  <div>
+                    <div className="font-medium text-sm text-[#F5F5F5] group-hover:text-white transition-colors">
+                      {cp.platform} — {cp.title}
+                    </div>
+                    <div className="text-xs text-[#555555] mt-0.5">{cp.rating} · {cp.meta}</div>
+                  </div>
+                  <ExternalLink size={13} className="text-[#555555] group-hover:text-[#A0A0A0] transition-colors" />
+                </a>
+              ))}
+            </div>
+          </motion.div>
 
-                {/* Card */}
-                <div
-                  className="card-base card-lift"
-                  style={{
-                    flex: 1,
-                    padding: '1.1rem 1.25rem',
-                    borderRadius: '10px',
-                  }}
-                >
-                  <span
-                    style={{
-                      fontSize: '0.68rem',
-                      fontWeight: 600,
-                      letterSpacing: '0.06em',
-                      textTransform: 'uppercase',
-                      color: 'var(--brand)',
-                      display: 'block',
-                      marginBottom: '0.3rem',
-                    }}
-                  >
-                    {item.year}
-                  </span>
-                  <h3
-                    style={{
-                      fontSize: '0.92rem',
-                      fontWeight: 600,
-                      color: 'var(--text-primary)',
-                      letterSpacing: '-0.02em',
-                      marginBottom: '0.5rem',
-                      lineHeight: 1.4,
-                    }}
-                  >
-                    {item.title}
-                  </h3>
-                  <p
-                    style={{
-                      fontSize: '0.83rem',
-                      color: 'var(--text-secondary)',
-                      lineHeight: 1.75,
-                    }}
-                  >
-                    {item.description}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
         </div>
+
+        {/* Right: Achievements */}
+        <div className="lg:col-span-6 space-y-4">
+          <div className="text-xs font-medium text-[#F5F5F5] flex items-center gap-2 mb-2">
+            <Trophy size={13} className="text-[#B6FF00]" />
+            Hackathons & Leadership
+          </div>
+
+          {ACHIEVEMENTS.map((item, index) => (
+            <motion.div
+              key={item.title}
+              initial={{ opacity: 0, x: 16 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: index * 0.07 }}
+              className="card p-5 group"
+            >
+              <div className="flex items-start justify-between gap-3 mb-2">
+                <div>
+                  <h4 className="font-display font-semibold text-[#F5F5F5] text-sm group-hover:text-white transition-colors">
+                    {item.title}
+                  </h4>
+                  <div className="text-xs text-[#B6FF00] mt-0.5">{item.subtitle}</div>
+                </div>
+                <span className="text-[10px] px-2 py-0.5 bg-[#B6FF00]/8 border border-[#B6FF00]/25 text-[#B6FF00] rounded-sm shrink-0 font-medium">
+                  {item.tag}
+                </span>
+              </div>
+
+              <p className="text-xs text-[#A0A0A0] leading-relaxed">
+                {item.description}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+
       </div>
+
     </section>
   );
 };

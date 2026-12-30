@@ -1,18 +1,25 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ExternalLink, Github, Zap } from 'lucide-react';
+import React, { useRef, useState, useEffect } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { ExternalLink, Github, ArrowUpRight, Package } from 'lucide-react';
 
 export interface Project {
   id: number;
   title: string;
+  subtitle: string;
   description: string;
-  image: string;
+  highlights?: string[];
+  engineeringHighlight?: string;
+  image?: string;
+  customPreview?: React.ReactNode;
   tags: string[];
+  category: 'all' | 'ai' | 'systems' | 'data' | 'tools';
   demoUrl?: string;
+  demoLabel?: string;
   githubUrl?: string;
-  status?: string;
-  statusColor?: string;
-  statusGlow?: string;
+  githubLabel?: string;
+  npmUrl?: string;
+  stats?: { label: string; value: string }[];
+  prominent?: boolean;
 }
 
 interface ProjectCardProps {
@@ -21,160 +28,168 @@ interface ProjectCardProps {
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
-  const isInProgress = project.statusGlow === 'in-progress';
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [tiltEnabled, setTiltEnabled] = useState(false);
+
+  const normX = useMotionValue(0);
+  const normY = useMotionValue(0);
+  const smoothX = useSpring(normX, { stiffness: 180, damping: 18, mass: 0.7 });
+  const smoothY = useSpring(normY, { stiffness: 180, damping: 18, mass: 0.7 });
+
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-3.5, 3.5]);
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [3.5, -3.5]);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    setTiltEnabled(!prefersReduced && !isTouch);
+  }, []);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!tiltEnabled || !cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    normX.set((e.clientX - rect.left) / rect.width - 0.5);
+    normY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handlePointerLeave = () => {
+    normX.set(0);
+    normY.set(0);
+  };
+
+  const isProminent = Boolean(project.prominent);
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.4, delay: index * 0.08 }}
-      style={{ height: '100%' }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.5, delay: Math.min(index * 0.06, 0.3), ease: [0.16, 1, 0.3, 1] }}
+      className="h-full"
+      style={{ perspective: 1000 }}
     >
-      <div
-        className="card-base"
+      <motion.article
+        ref={cardRef}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        whileHover={tiltEnabled ? { y: -4 } : undefined}
+        transition={{ type: 'spring', stiffness: 280, damping: 20 }}
         style={{
-          height: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          borderRadius: '12px',
-          overflow: 'hidden',
-          transition: 'border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease',
+          rotateX: tiltEnabled ? rotateX : 0,
+          rotateY: tiltEnabled ? rotateY : 0,
+          transformStyle: 'preserve-3d',
         }}
-        onMouseEnter={e => {
-          const el = e.currentTarget as HTMLDivElement;
-          el.style.borderColor = 'var(--border-hover)';
-          el.style.boxShadow = 'var(--shadow-lg)';
-          el.style.transform = 'translateY(-4px)';
-        }}
-        onMouseLeave={e => {
-          const el = e.currentTarget as HTMLDivElement;
-          el.style.borderColor = 'var(--border)';
-          el.style.boxShadow = 'var(--shadow-sm)';
-          el.style.transform = 'translateY(0)';
-        }}
+        className="card h-full flex flex-col group overflow-hidden will-change-transform"
       >
-        {/* Image */}
+        {/* Visual Header */}
         <div
-          style={{
-            height: '180px',
-            overflow: 'hidden',
-            position: 'relative',
-            flexShrink: 0,
-            backgroundColor: 'var(--surface-2)',
-          }}
+          className={`relative overflow-hidden bg-[#0D0F12] border-b border-[#EEEFE9]/[0.06] ${
+            isProminent ? 'h-56 sm:h-60' : 'h-48'
+          }`}
         >
-          <img
-            src={project.image}
-            alt={project.title}
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              transition: 'transform 0.4s ease',
-            }}
-            onMouseEnter={e => { (e.currentTarget as HTMLImageElement).style.transform = 'scale(1.04)'; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLImageElement).style.transform = 'scale(1)'; }}
-          />
-          {/* Subtle gradient overlay */}
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background: 'linear-gradient(to top, rgba(0,0,0,0.18) 0%, transparent 60%)',
-              pointerEvents: 'none',
-            }}
-          />
-          {/* Status badge */}
-          {isInProgress && (
-            <div
-              style={{
-                position: 'absolute',
-                top: '0.65rem',
-                right: '0.65rem',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.3rem',
-                padding: '0.2rem 0.55rem',
-                borderRadius: '999px',
-                backgroundColor: 'rgba(20,20,22,0.8)',
-                border: '1px solid rgba(255,255,255,0.12)',
-                backdropFilter: 'blur(6px)',
-              }}
-            >
-              <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#22c55e', display: 'inline-block' }} />
-              <span style={{ fontSize: '0.62rem', fontWeight: 600, color: '#fff', letterSpacing: '0.04em' }}>
-                In Progress
-              </span>
-            </div>
+          {project.customPreview ? (
+            project.customPreview
+          ) : (
+            <img
+              src={project.image}
+              alt={project.title}
+              className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+              loading="lazy"
+            />
           )}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#191D23]/90 via-transparent to-transparent" />
         </div>
 
         {/* Content */}
-        <div style={{ padding: '1.1rem 1.25rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
-          {/* Tags */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginBottom: '0.75rem' }}>
-            {project.tags.slice(0, 5).map(tag => (
-              <span key={tag} className="tag">{tag}</span>
-            ))}
-            {project.tags.length > 5 && (
-              <span className="tag">+{project.tags.length - 5}</span>
+        <div className={`${isProminent ? 'p-6' : 'p-5'} flex-1 flex flex-col`}>
+          <div className="flex-1">
+            <h3
+              className={`font-display font-semibold text-[#EEEFE9] group-hover:text-white transition-colors leading-snug mb-1 ${
+                isProminent ? 'text-xl' : 'text-base'
+              }`}
+            >
+              {project.title}
+            </h3>
+            <p className="text-xs text-[#BAF85B] mb-3 font-medium">
+              {project.subtitle}
+            </p>
+
+            <p className="text-sm text-[#9298A2] leading-relaxed mb-4">
+              {project.description}
+            </p>
+
+            {/* Compact internal benchmarks row (when provided) */}
+            {project.stats && project.stats.length > 0 && (
+              <div className="grid grid-cols-3 gap-2 mb-4">
+                {project.stats.map(stat => (
+                  <div
+                    key={stat.label}
+                    className="bg-[#0D0F12]/70 border border-[#EEEFE9]/[0.07] rounded-lg p-2.5"
+                  >
+                    <div className="font-display font-bold text-sm text-[#EEEFE9] leading-tight">
+                      {stat.value}
+                    </div>
+                    <div className="text-[10px] text-[#9298A2] leading-snug mt-0.5">
+                      {stat.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
             )}
+
+            {/* Engineering highlight */}
+            {project.engineeringHighlight && (
+              <div className="bg-[#0D0F12]/65 border border-[#EEEFE9]/[0.06] p-3 mb-4 rounded-lg">
+                <p className="text-xs text-[#9298A2] leading-relaxed">
+                  {project.engineeringHighlight}
+                </p>
+              </div>
+            )}
+
+            {/* Concise key features list for primary pair */}
+            {project.highlights && project.highlights.length > 0 && (
+              <ul className="space-y-1.5 mb-5 text-xs text-[#9298A2]">
+                {project.highlights.slice(0, 4).map(point => (
+                  <li key={point} className="flex items-start gap-2">
+                    <span className="mt-1.5 w-1 h-1 rounded-full bg-[#BAF85B] shrink-0" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {/* Tags */}
+            <div className="flex flex-wrap gap-1.5 mb-5">
+              {project.tags.slice(0, isProminent ? 7 : 5).map(tag => (
+                <span key={tag} className="tech-tag">{tag}</span>
+              ))}
+            </div>
           </div>
 
-          {/* Title */}
-          <h3
-            style={{
-              fontSize: '0.95rem',
-              fontWeight: 600,
-              color: 'var(--text-primary)',
-              letterSpacing: '-0.02em',
-              lineHeight: 1.4,
-              marginBottom: '0.6rem',
-            }}
-          >
-            {project.title}
-          </h3>
-
-          {/* Description */}
-          <p
-            style={{
-              fontSize: '0.8rem',
-              color: 'var(--text-secondary)',
-              lineHeight: 1.75,
-              flex: 1,
-              display: '-webkit-box',
-              WebkitLineClamp: 4,
-              WebkitBoxOrient: 'vertical',
-              overflow: 'hidden',
-            }}
-          >
-            {project.description}
-          </p>
-
           {/* Actions */}
-          <div
-            style={{
-              display: 'flex',
-              gap: '0.6rem',
-              marginTop: '1rem',
-              paddingTop: '0.85rem',
-              borderTop: '1px solid var(--border)',
-            }}
-          >
+          <div className="pt-4 border-t border-[#EEEFE9]/[0.07] flex items-center gap-2 flex-wrap">
             {project.demoUrl && (
               <a
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary"
-                style={{ flex: 1, justifyContent: 'center', fontSize: '0.78rem', padding: '0.45rem 0.75rem' }}
+                className="btn-primary flex-1 justify-center text-xs py-2"
               >
-                {isInProgress ? (
-                  <><Zap size={12} strokeWidth={2} /> In Progress</>
-                ) : (
-                  <><ExternalLink size={12} strokeWidth={2} /> Live Demo</>
-                )}
+                <ExternalLink size={12} />
+                {project.demoLabel ?? 'Live Demo'}
+              </a>
+            )}
+            {project.npmUrl && (
+              <a
+                href={project.npmUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary justify-center text-xs py-2 px-3.5"
+                title="View on npm"
+              >
+                <Package size={13} />
+                <span>npm</span>
+                <ArrowUpRight size={11} />
               </a>
             )}
             {project.githubUrl && (
@@ -182,15 +197,19 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-secondary"
-                style={{ flex: 1, justifyContent: 'center', fontSize: '0.78rem', padding: '0.45rem 0.75rem' }}
+                className={`btn-secondary justify-center text-xs py-2 ${
+                  project.demoUrl ? 'px-3.5' : 'flex-1'
+                }`}
+                title="View GitHub Repository"
               >
-                <Github size={12} strokeWidth={2} /> GitHub
+                <Github size={13} />
+                <span>{project.githubLabel ?? 'Repo'}</span>
+                <ArrowUpRight size={11} />
               </a>
             )}
           </div>
         </div>
-      </div>
+      </motion.article>
     </motion.div>
   );
 };
