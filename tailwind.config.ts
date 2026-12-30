@@ -25,6 +25,29 @@ export default {
 				ring: 'hsl(var(--ring))',
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',
+				acid: {
+					DEFAULT: '#BAF85B',
+					glow: 'rgba(186, 248, 91, 0.25)',
+					subtle: 'rgba(186, 248, 91, 0.09)',
+					dark: '#9EDB3E',
+				},
+				obsidian: {
+					DEFAULT: '#0D0F12',
+					surface: '#191D23',
+					elevated: '#1E232B',
+				},
+				ink: {
+					primary: '#EEEFE9',
+					secondary: '#9298A2',
+				},
+				charcoal: {
+					950: '#050505',
+					900: '#0A0A0D',
+					800: '#111115',
+					700: '#17171D',
+					600: '#202028',
+					500: '#2E2E38',
+				},
 				primary: {
 					DEFAULT: 'hsl(var(--primary))',
 					foreground: 'hsl(var(--primary-foreground))'
@@ -66,6 +89,7 @@ export default {
 			},
 			fontFamily: {
 				sans: ['Inter', 'sans-serif'],
+				display: ['Space Grotesk', 'Inter', 'sans-serif'],
 				mono: ['Fira Code', 'monospace'],
 			},
 			borderRadius: {
