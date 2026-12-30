@@ -1,181 +1,89 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Sun, Moon, Mail } from 'lucide-react';
-import { useTheme } from '@/context/ThemeContext';
+import { Menu, X } from 'lucide-react';
 
-const navItems = [
+const NAV_ITEMS = [
+  { href: '#projects',     label: 'Projects' },
+  { href: '#open-source',  label: 'Open source' },
   { href: '#technologies', label: 'Skills' },
   { href: '#about',        label: 'About' },
-  { href: '#projects',     label: 'Projects' },
+  { href: '#contact',      label: 'Contact' },
 ];
 
-const Navbar = () => {
-  const [scrolled, setScrolled]         = useState(false);
-  const [mobileOpen, setMobileOpen]     = useState(false);
-  const { theme, toggleTheme }           = useTheme();
+const Navbar: React.FC = () => {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    window.addEventListener('scroll', onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close mobile menu on resize
   useEffect(() => {
-    const onResize = () => { if (window.innerWidth >= 768) setMobileOpen(false); };
+    const onResize = () => {
+      if (window.innerWidth >= 768) setMobileOpen(false);
+    };
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
   return (
     <>
-      <header
-        style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          zIndex: 50,
-          height: '60px',
-          backgroundColor: scrolled
-            ? (theme === 'dark' ? 'rgba(24,24,27,0.88)' : 'rgba(248,247,244,0.88)')
-            : 'transparent',
-          backdropFilter: scrolled ? 'blur(12px)' : 'none',
-          WebkitBackdropFilter: scrolled ? 'blur(12px)' : 'none',
-          borderBottom: scrolled ? `1px solid var(--border)` : '1px solid transparent',
-          transition: 'background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease',
-        }}
-      >
-        <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 1.5rem', height: '100%' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '100%' }}>
-
-            {/* Logo */}
+      <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-4 sm:pt-5 pointer-events-none">
+        <div className="max-w-fit mx-auto pointer-events-auto">
+          <div
+            className={`flex items-center gap-3 sm:gap-5 px-4 sm:px-5 h-12 sm:h-[52px] rounded-full border backdrop-blur-xl transition-all duration-300 ${
+              scrolled
+                ? 'bg-[#0D0F12]/82 border-[#EEEFE9]/14 shadow-[0_12px_40px_rgba(0,0,0,0.55)]'
+                : 'bg-[#191D23]/48 border-[#EEEFE9]/10 shadow-[0_8px_32px_rgba(0,0,0,0.35)]'
+            }`}
+          >
+            {/* Brand */}
             <a
               href="#hero"
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontWeight: 800,
-                fontSize: '1.1rem',
-                letterSpacing: '-0.04em',
-                color: 'var(--text-primary)',
-                textDecoration: 'none',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-              }}
+              className="flex items-center gap-2.5 text-[#EEEFE9] hover:text-white transition-colors select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BAF85B] rounded-full px-1"
+              aria-label="Mayank Verma — Home"
             >
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: '32px',
-                  height: '32px',
-                  borderRadius: '8px',
-                  backgroundColor: 'var(--brand)',
-                  color: '#fff',
-                  fontWeight: 700,
-                  fontSize: '0.8rem',
-                  letterSpacing: '-0.02em',
-                  flexShrink: 0,
-                }}
-              >
-                MV
+              <span className="font-display font-bold text-base sm:text-[17px] tracking-[-0.04em]">
+                MV<span className="text-[#BAF85B]">.</span>
               </span>
-              <span style={{ color: 'var(--text-primary)' }}>Mayank</span>
             </a>
 
+            {/* Divider */}
+            <span className="hidden md:block w-px h-4 bg-[#EEEFE9]/12" aria-hidden="true" />
+
             {/* Desktop Nav */}
-            <nav style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }} className="hidden md:flex">
-              {navItems.map(item => (
-                <NavLink key={item.href} href={item.href}>{item.label}</NavLink>
+            <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1">
+              {NAV_ITEMS.map(item => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="px-3 py-1.5 text-[13px] font-medium text-[#9298A2] hover:text-[#EEEFE9] transition-colors rounded-full hover:bg-[#EEEFE9]/[0.05] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BAF85B]"
+                >
+                  {item.label}
+                </a>
               ))}
             </nav>
 
-            {/* Right controls */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              {/* Theme Toggle */}
-              <button
-                onClick={toggleTheme}
-                aria-label="Toggle theme"
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: '34px',
-                  height: '34px',
-                  borderRadius: '8px',
-                  border: '1px solid var(--border)',
-                  backgroundColor: 'var(--surface)',
-                  color: 'var(--text-secondary)',
-                  cursor: 'pointer',
-                  transition: 'border-color 0.2s, background-color 0.2s',
-                  flexShrink: 0,
-                }}
-                onMouseEnter={e => {
-                  (e.currentTarget as HTMLButtonElement).style.borderColor = 'var(--border-hover)';
-                  (e.currentTarget as HTMLButtonElement).style.color = 'var(--text-primary)';
-                }}
-                onMouseLeave={e => {
-                  (e.currentTarget as HTMLButtonElement).style.borderColor = 'var(--border)';
-                  (e.currentTarget as HTMLButtonElement).style.color = 'var(--text-secondary)';
-                }}
-              >
-                {theme === 'dark'
-                  ? <Sun size={15} strokeWidth={2} />
-                  : <Moon size={15} strokeWidth={2} />
-                }
-              </button>
-
-              {/* Contact CTA — desktop only */}
+            {/* Right CTA */}
+            <div className="flex items-center gap-2 pl-1">
               <a
-                href="#contact"
-                className="hidden md:inline-flex"
-                style={{
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  padding: '0.45rem 1rem',
-                  backgroundColor: 'var(--brand)',
-                  color: '#fff',
-                  fontSize: '0.8rem',
-                  fontWeight: 600,
-                  borderRadius: '7px',
-                  textDecoration: 'none',
-                  letterSpacing: '-0.01em',
-                  transition: 'background-color 0.2s ease, transform 0.15s ease',
-                  border: 'none',
-                  cursor: 'pointer',
-                }}
-                onMouseEnter={e => {
-                  (e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'var(--brand-hover)';
-                  (e.currentTarget as HTMLAnchorElement).style.transform = 'translateY(-1px)';
-                }}
-                onMouseLeave={e => {
-                  (e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'var(--brand)';
-                  (e.currentTarget as HTMLAnchorElement).style.transform = 'translateY(0)';
-                }}
+                href="/resume24.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#BAF85B] hover:bg-[#CAFF78] text-[#0D0F12] text-[13px] font-semibold tracking-[-0.01em] transition-all duration-200 hover:shadow-[0_0_20px_rgba(186,248,91,0.3)] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BAF85B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0F12]"
               >
-                <Mail size={13} strokeWidth={2.5} />
-                Contact
+                Resume
               </a>
 
-              {/* Mobile Hamburger */}
               <button
-                className="md:hidden"
-                onClick={() => setMobileOpen(o => !o)}
-                aria-label="Open menu"
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: '34px',
-                  height: '34px',
-                  borderRadius: '8px',
-                  border: '1px solid var(--border)',
-                  backgroundColor: 'var(--surface)',
-                  color: 'var(--text-primary)',
-                  cursor: 'pointer',
-                }}
+                type="button"
+                onClick={() => setMobileOpen(prev => !prev)}
+                className="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-full text-[#EEEFE9]/80 hover:text-[#EEEFE9] hover:bg-[#EEEFE9]/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BAF85B]"
+                aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={mobileOpen}
               >
                 {mobileOpen ? <X size={16} /> : <Menu size={16} />}
               </button>
@@ -184,90 +92,44 @@ const Navbar = () => {
         </div>
       </header>
 
-      {/* Mobile Menu */}
+      {/* Mobile Floating Menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            key="mobile-menu"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.18 }}
-            style={{
-              position: 'fixed',
-              top: '60px',
-              left: '1rem',
-              right: '1rem',
-              zIndex: 49,
-              backgroundColor: 'var(--surface)',
-              border: '1px solid var(--border)',
-              borderRadius: '12px',
-              boxShadow: 'var(--shadow-lg)',
-              padding: '0.75rem',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '2px',
-            }}
+            initial={{ opacity: 0, y: -10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.98 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-x-4 top-20 z-40 rounded-2xl bg-[#12151A]/95 backdrop-blur-2xl border border-[#EEEFE9]/12 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.65)] md:hidden"
           >
-            {[...navItems, { href: '#contact', label: 'Contact' }].map(item => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                style={{
-                  display: 'block',
-                  padding: '0.6rem 0.75rem',
-                  borderRadius: '8px',
-                  color: 'var(--text-secondary)',
-                  textDecoration: 'none',
-                  fontSize: '0.875rem',
-                  fontWeight: 500,
-                  transition: 'background-color 0.15s ease, color 0.15s ease',
-                }}
-                onMouseEnter={e => {
-                  (e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'var(--surface-2)';
-                  (e.currentTarget as HTMLAnchorElement).style.color = 'var(--text-primary)';
-                }}
-                onMouseLeave={e => {
-                  (e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'transparent';
-                  (e.currentTarget as HTMLAnchorElement).style.color = 'var(--text-secondary)';
-                }}
-              >
-                {item.label}
-              </a>
-            ))}
+            <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
+              {NAV_ITEMS.map(item => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="px-4 py-3 text-sm font-medium text-[#EEEFE9]/85 hover:text-[#BAF85B] hover:bg-[#EEEFE9]/[0.04] transition-colors rounded-xl"
+                >
+                  {item.label}
+                </a>
+              ))}
+              <div className="pt-2 mt-2 border-t border-[#EEEFE9]/8 flex items-center gap-2 px-2">
+                <a
+                  href="/resume24.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className="w-full text-center px-4 py-2.5 rounded-full bg-[#BAF85B] text-[#0D0F12] text-sm font-semibold"
+                >
+                  View Resume
+                </a>
+              </div>
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>
     </>
   );
 };
-
-const NavLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <a
-    href={href}
-    style={{
-      padding: '0.4rem 0.75rem',
-      borderRadius: '6px',
-      color: 'var(--text-secondary)',
-      textDecoration: 'none',
-      fontSize: '0.85rem',
-      fontWeight: 500,
-      letterSpacing: '-0.01em',
-      transition: 'color 0.15s ease, background-color 0.15s ease',
-      display: 'inline-block',
-    }}
-    onMouseEnter={e => {
-      (e.currentTarget as HTMLAnchorElement).style.color = 'var(--text-primary)';
-      (e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'var(--surface-2)';
-    }}
-    onMouseLeave={e => {
-      (e.currentTarget as HTMLAnchorElement).style.color = 'var(--text-secondary)';
-      (e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'transparent';
-    }}
-  >
-    {children}
-  </a>
-);
 
 export default Navbar;
