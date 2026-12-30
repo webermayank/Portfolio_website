@@ -7,161 +7,105 @@ import {
   IconDatabase,
   IconShield,
   IconBolt,
-  IconDevices,
   IconRocket,
+  IconNetwork,
 } from '@tabler/icons-react';
 
-const features = [
+const PRINCIPLES = [
   {
-    icon: IconCode,
-    title: 'Full-Stack Development',
+    icon: IconNetwork,
+    title: 'Microservice Decoupling',
     description:
-      'End-to-end web applications from React frontends to Node.js/Express backends — with TypeScript throughout.',
-  },
-  {
-    icon: IconBrain,
-    title: 'DSA & Problem Solving',
-    description:
-      'Strong foundation in data structures and algorithms for writing efficient, optimized code for complex problems.',
-  },
-  {
-    icon: IconCloud,
-    title: 'Cloud Architecture',
-    description:
-      'Scalable cloud solutions with AWS, Docker, and microservices architecture for high-performance production systems.',
-  },
-  {
-    icon: IconDatabase,
-    title: 'Database Design',
-    description:
-      'Proficient in SQL and NoSQL — data modelling, schema design, and query optimization for data-driven applications.',
-  },
-  {
-    icon: IconDevices,
-    title: 'Responsive UI',
-    description:
-      'Accessible, cross-device user interfaces with modern design principles and performance-first engineering.',
+      'Designing discrete, single-responsibility services with strict interface contracts, preventing cascade failures and enabling independent scaling.',
   },
   {
     icon: IconBolt,
-    title: 'Performance Optimization',
+    title: 'Sub-200ms Latency',
     description:
-      'Optimizing applications for speed, efficiency, and UX through profiling, caching, and architectural decisions.',
+      'Optimizing query paths, connection pools, and memory caching to deliver rapid p95 response latencies across data-intensive endpoints.',
+  },
+  {
+    icon: IconBrain,
+    title: 'Applied AI & RAG',
+    description:
+      'Deploying LLMs with safety boundaries, asynchronous execution queues, and vector search indexing for context-rich generation.',
+  },
+  {
+    icon: IconCloud,
+    title: 'Containerized Infrastructure',
+    description:
+      'Standardizing builds with multi-stage Dockerfiles and continuous GitHub Actions pipelines deploying to Google Cloud Run and AWS.',
+  },
+  {
+    icon: IconDatabase,
+    title: 'Relational & Spatial Schemas',
+    description:
+      'Modeling normalized relational databases with Prisma ORM, geospatial indexes, and low-latency Redis caching layers.',
   },
   {
     icon: IconShield,
-    title: 'Security & Best Practices',
+    title: 'Zero-Trust Auth & RBAC',
     description:
-      'Secure authentication, data protection, and industry-standard practices for production-ready applications.',
+      'Hardening applications with dual JWT token rotation, cryptographic verification, and granular role-based access policies.',
   },
   {
     icon: IconRocket,
-    title: 'AI Integration',
+    title: 'Real-Time Event Streams',
     description:
-      'Integrating LLMs, NLP pipelines, and AI-driven features into real-world products with practical impact.',
+      'Leveraging WebSockets and Redis pub/sub backplanes for zero-delay message distribution and ephemeral presence tracking.',
+  },
+  {
+    icon: IconCode,
+    title: 'Strict Type Safety',
+    description:
+      'Maintaining complete end-to-end TypeScript integrity across databases, API contracts, and client consumption layers.',
   },
 ];
 
-const Features = () => {
+const Features: React.FC = () => {
   return (
-    <section id="features" className="section-container">
+    <section id="principles" className="section-container border-t border-white/8">
+      {/* Section Header */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
         viewport={{ once: true }}
-        style={{ marginBottom: '2.5rem' }}
+        transition={{ duration: 0.5 }}
+        className="mb-12"
       >
-        <span className="section-label">Capabilities</span>
-        <h2 className="section-title">What I do well</h2>
+        <span className="section-label">Philosophy</span>
+        <h2 className="section-title">Engineering Principles</h2>
         <p className="section-subtitle">
-          Core competencies I bring to every engineering challenge.
+          Architectural standards and design patterns applied across every production system.
         </p>
       </motion.div>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
-          gap: '1rem',
-        }}
-      >
-        {features.map((feature, index) => (
-          <motion.div
-            key={feature.title}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.35, delay: index * 0.05 }}
-          >
-            <div
-              className="card-base"
-              style={{
-                padding: '1.25rem',
-                borderRadius: '10px',
-                height: '100%',
-                transition: 'border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease',
-              }}
-              onMouseEnter={e => {
-                const el = e.currentTarget as HTMLDivElement;
-                el.style.borderColor = 'var(--border-hover)';
-                el.style.transform = 'translateY(-2px)';
-                el.style.boxShadow = 'var(--shadow-md)';
-              }}
-              onMouseLeave={e => {
-                const el = e.currentTarget as HTMLDivElement;
-                el.style.borderColor = 'var(--border)';
-                el.style.transform = 'translateY(0)';
-                el.style.boxShadow = 'var(--shadow-sm)';
-              }}
+      {/* Grid of Principles */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {PRINCIPLES.map((principle, index) => {
+          const Icon = principle.icon;
+          return (
+            <motion.div
+              key={principle.title}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: index * 0.04 }}
             >
-              {/* Icon */}
-              <div
-                style={{
-                  width: '36px',
-                  height: '36px',
-                  borderRadius: '8px',
-                  backgroundColor: 'var(--brand-subtle)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  marginBottom: '0.85rem',
-                  flexShrink: 0,
-                }}
-              >
-                <feature.icon
-                  size={18}
-                  stroke={1.8}
-                  style={{ color: 'var(--brand)' }}
-                />
+              <div className="card p-6 h-full group hover:border-white/16 transition-all">
+                <div className="w-9 h-9 rounded-md bg-white/[0.04] border border-white/8 flex items-center justify-center mb-4 text-[#B6FF00] group-hover:bg-[#B6FF00]/10 transition-colors">
+                  <Icon size={18} stroke={1.5} />
+                </div>
+                <h3 className="font-display font-medium text-[#F5F5F5] text-base mb-2 group-hover:text-white transition-colors">
+                  {principle.title}
+                </h3>
+                <p className="text-xs text-white/55 leading-relaxed font-sans">
+                  {principle.description}
+                </p>
               </div>
-
-              {/* Title */}
-              <h3
-                style={{
-                  fontSize: '0.88rem',
-                  fontWeight: 600,
-                  color: 'var(--text-primary)',
-                  letterSpacing: '-0.02em',
-                  marginBottom: '0.4rem',
-                }}
-              >
-                {feature.title}
-              </h3>
-
-              {/* Description */}
-              <p
-                style={{
-                  fontSize: '0.8rem',
-                  color: 'var(--text-secondary)',
-                  lineHeight: 1.7,
-                }}
-              >
-                {feature.description}
-              </p>
-            </div>
-          </motion.div>
-        ))}
+            </motion.div>
+          );
+        })}
       </div>
     </section>
   );

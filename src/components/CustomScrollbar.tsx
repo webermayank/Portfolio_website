@@ -18,10 +18,10 @@ const CustomScrollbar = () => {
         left: 0,
         right: 0,
         height: '2px',
-        backgroundColor: 'var(--brand)',
+        backgroundColor: '#B6FF00',
         transformOrigin: 'left',
-        zIndex: 60,
-        opacity: 0.85,
+        zIndex: 100,
+        opacity: 0.8,
       }}
     />
   );

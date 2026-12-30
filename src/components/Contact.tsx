@@ -1,65 +1,35 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Github, Linkedin, Send, FileText, Download } from 'lucide-react';
+import { Mail, Github, Linkedin, Twitter, Send, FileText, Download, Copy, Check, ArrowUpRight } from 'lucide-react';
 
-const contactMethods = [
-  {
-    icon: Mail,
-    label: 'Email',
-    value: 'mayankkumarverma4@gmail.com',
-    href: 'mailto:mayankkumarverma4@gmail.com',
-  },
-  {
-    icon: Github,
-    label: 'GitHub',
-    value: 'github.com/webermayank',
-    href: 'https://github.com/webermayank',
-  },
-  {
-    icon: Linkedin,
-    label: 'LinkedIn',
-    value: 'in/mayank-kumar-verma',
-    href: 'https://www.linkedin.com/in/mayank-kumar-verma-17a5b72a2/',
-  },
+const REASONS = [
+  'Full-Time Engineering Role',
+  'System Architecture Consulting',
+  'Open-Source Collaboration',
+  'Technical Inquiry',
 ];
 
-const REASONS = ['Internship', 'Freelance', 'Collaboration', 'General Inquiry'];
-
-const inputStyle: React.CSSProperties = {
-  width: '100%',
-  padding: '0.55rem 0.85rem',
-  borderRadius: '8px',
-  border: '1px solid var(--border)',
-  backgroundColor: 'var(--surface)',
-  color: 'var(--text-primary)',
-  fontSize: '0.85rem',
-  outline: 'none',
-  transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
-  fontFamily: 'inherit',
-};
-
-const labelStyle: React.CSSProperties = {
-  display: 'block',
-  fontSize: '0.78rem',
-  fontWeight: 500,
-  color: 'var(--text-secondary)',
-  marginBottom: '0.35rem',
-  letterSpacing: '0.01em',
-};
-
-const Contact = () => {
+const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
+    name: '',
     email: '',
-    reason: '',
+    reason: REASONS[0],
     message: '',
   });
+  const [copied, setCopied] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{
     type: 'success' | 'error' | null;
     message: string;
   }>({ type: null, message: '' });
+
+  const primaryEmail = 'mayanklatest2025@gmail.com';
+
+  const copyEmail = () => {
+    navigator.clipboard.writeText(primaryEmail);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -72,348 +42,291 @@ const Contact = () => {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitStatus({ type: null, message: '' });
+
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: '84cb2091-24e5-4518-96e1-db59204a6724',
-          ...formData,
-          subject: 'Portfolio Contact Form',
+          name: formData.name,
+          email: formData.email,
+          reason: formData.reason,
+          message: formData.message,
+          subject: `Portfolio Inquiry from ${formData.name} [${formData.reason}]`,
         }),
       });
       const data = await response.json();
       if (data.success) {
-        setSubmitStatus({ type: 'success', message: "Message sent! I'll get back to you soon." });
-        setFormData({ firstName: '', lastName: '', email: '', reason: '', message: '' });
+        setSubmitStatus({
+          type: 'success',
+          message: "Thank you! Your message has been sent successfully. I'll get back to you shortly.",
+        });
+        setFormData({ name: '', email: '', reason: REASONS[0], message: '' });
       } else {
-        throw new Error(data.message || 'Something went wrong');
+        throw new Error(data.message || 'Error occurred');
       }
     } catch {
-      setSubmitStatus({ type: 'error', message: 'Failed to send. Please try again or email me directly.' });
+      setSubmitStatus({
+        type: 'error',
+        message: 'Could not send message. Please write directly to mayanklatest2025@gmail.com.',
+      });
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <section id="contact" className="section-container">
+    <section id="contact" className="section-container border-t border-white/8">
+      {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
         viewport={{ once: true }}
-        style={{ marginBottom: '3rem' }}
+        transition={{ duration: 0.5 }}
+        className="mb-12"
       >
         <span className="section-label">Contact</span>
         <h2 className="section-title">Let's work together</h2>
         <p className="section-subtitle">
-          Open to internship and full-time opportunities, freelance projects, and
-          interesting collaborations. Drop me a message.
+          Available for full-time software engineering roles, high-scale architecture initiatives,
+          and open-source collaboration.
         </p>
       </motion.div>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          gap: '2rem',
-          alignItems: 'start',
-        }}
-      >
-        {/* Left: Info panel */}
-        <motion.div
-          initial={{ opacity: 0, x: -16 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-        >
-          <div
-            className="card-base"
-            style={{ padding: '1.5rem', borderRadius: '12px' }}
-          >
-            <h3
-              style={{
-                fontSize: '1rem',
-                fontWeight: 600,
-                color: 'var(--text-primary)',
-                letterSpacing: '-0.02em',
-                marginBottom: '0.4rem',
-              }}
-            >
-              Mayank Verma
-            </h3>
-            <p
-              style={{
-                fontSize: '0.82rem',
-                color: 'var(--text-secondary)',
-                lineHeight: 1.7,
-                marginBottom: '1.5rem',
-              }}
-            >
-              Full-stack engineer, AI enthusiast, and system design practitioner.
-              Currently seeking internship and full-time roles at product-driven
-              engineering teams.
-            </p>
-
-            {/* Contact links */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1.75rem' }}>
-              {contactMethods.map(method => (
-                <a
-                  key={method.label}
-                  href={method.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.75rem',
-                    padding: '0.65rem 0.75rem',
-                    borderRadius: '8px',
-                    border: '1px solid var(--border)',
-                    textDecoration: 'none',
-                    transition: 'background-color 0.15s ease, border-color 0.15s ease',
-                  }}
-                  onMouseEnter={e => {
-                    (e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'var(--surface-2)';
-                    (e.currentTarget as HTMLAnchorElement).style.borderColor = 'var(--border-hover)';
-                  }}
-                  onMouseLeave={e => {
-                    (e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'transparent';
-                    (e.currentTarget as HTMLAnchorElement).style.borderColor = 'var(--border)';
-                  }}
-                >
-                  <div
-                    style={{
-                      width: '32px',
-                      height: '32px',
-                      borderRadius: '7px',
-                      backgroundColor: 'var(--brand-subtle)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                    }}
-                  >
-                    <method.icon size={14} style={{ color: 'var(--brand)' }} strokeWidth={1.8} />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-primary)', letterSpacing: '-0.01em' }}>
-                      {method.label}
-                    </div>
-                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                      {method.value}
-                    </div>
-                  </div>
-                </a>
-              ))}
+      {/* Grid: Details & Direct Channels + Form */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Left Column (5 cols) */}
+        <div className="lg:col-span-5 space-y-5">
+          <div className="card p-6">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/8">
+              <span className="text-xs font-medium text-white/50 uppercase tracking-wider">
+                Direct Communication
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs text-[#B6FF00]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#B6FF00]" />
+                Available for hire
+              </span>
             </div>
 
-            {/* Resume */}
-            <div style={{ display: 'flex', gap: '0.6rem' }}>
+            {/* Email Box */}
+            <div className="p-3.5 bg-white/[0.02] border border-white/8 rounded-md mb-5">
+              <div className="text-[10px] text-white/40 uppercase tracking-wider mb-1">
+                Primary Email
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-medium text-[#F5F5F5] select-all truncate">
+                  {primaryEmail}
+                </span>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="px-2.5 py-1 bg-white/[0.06] hover:bg-white/[0.12] text-white text-xs rounded transition-colors flex items-center gap-1.5 shrink-0"
+                  aria-label="Copy email address"
+                >
+                  {copied ? <Check size={12} className="text-[#B6FF00]" /> : <Copy size={12} />}
+                  <span className="text-[11px]">{copied ? 'Copied' : 'Copy'}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Social Links */}
+            <div className="space-y-2 mb-6">
               <a
-                href="/resumeLatest.pdf"
+                href="https://github.com/webermayank"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-secondary"
-                style={{ flex: 1, justifyContent: 'center', fontSize: '0.78rem', padding: '0.5rem' }}
+                className="flex items-center justify-between p-3 rounded bg-white/[0.02] border border-white/6 hover:border-white/16 hover:bg-white/[0.04] transition-all group"
               >
-                <FileText size={12} strokeWidth={2} />
-                View Resume
+                <div className="flex items-center gap-3">
+                  <Github size={16} className="text-white/60 group-hover:text-white transition-colors" />
+                  <div>
+                    <div className="text-xs font-medium text-white/90">GitHub</div>
+                    <div className="text-[11px] text-white/45">@webermayank</div>
+                  </div>
+                </div>
+                <ArrowUpRight size={14} className="text-white/30 group-hover:text-white transition-colors" />
               </a>
+
               <a
-                href="/resumeLatest.pdf"
-                download="Mayank_Verma_Resume.pdf"
-                className="btn-secondary"
-                style={{ justifyContent: 'center', padding: '0.5rem 0.65rem' }}
-                aria-label="Download resume"
+                href="https://www.linkedin.com/in/mayank-kumar-verma-17a5b72a2/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between p-3 rounded bg-white/[0.02] border border-white/6 hover:border-white/16 hover:bg-white/[0.04] transition-all group"
               >
-                <Download size={12} strokeWidth={2} />
+                <div className="flex items-center gap-3">
+                  <Linkedin size={16} className="text-white/60 group-hover:text-white transition-colors" />
+                  <div>
+                    <div className="text-xs font-medium text-white/90">LinkedIn</div>
+                    <div className="text-[11px] text-white/45">in/mayank-kumar-verma</div>
+                  </div>
+                </div>
+                <ArrowUpRight size={14} className="text-white/30 group-hover:text-white transition-colors" />
+              </a>
+
+              <a
+                href="https://x.com/MayankV0611"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between p-3 rounded bg-white/[0.02] border border-white/6 hover:border-white/16 hover:bg-white/[0.04] transition-all group"
+              >
+                <div className="flex items-center gap-3">
+                  <Twitter size={16} className="text-white/60 group-hover:text-white transition-colors" />
+                  <div>
+                    <div className="text-xs font-medium text-white/90">Twitter / X</div>
+                    <div className="text-[11px] text-white/45">@MayankV0611</div>
+                  </div>
+                </div>
+                <ArrowUpRight size={14} className="text-white/30 group-hover:text-white transition-colors" />
               </a>
             </div>
-          </div>
-        </motion.div>
 
-        {/* Right: Form */}
-        <motion.div
-          initial={{ opacity: 0, x: 16 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-        >
-          <div
-            className="card-base"
-            style={{ padding: '1.5rem', borderRadius: '12px' }}
-          >
-            <h3
-              style={{
-                fontSize: '0.95rem',
-                fontWeight: 600,
-                color: 'var(--text-primary)',
-                letterSpacing: '-0.02em',
-                marginBottom: '1.25rem',
-              }}
-            >
+            {/* Resume Button */}
+            <div className="border-t border-white/8 pt-5">
+              <span className="text-[11px] text-white/45 uppercase tracking-wider block mb-3 font-medium">
+                Curriculum Vitae
+              </span>
+              <div className="flex gap-2.5">
+                <a
+                  href="/resume24.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 py-2 px-3 rounded bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 hover:border-white/20 text-xs text-white font-medium flex items-center justify-center gap-2 transition-all"
+                >
+                  <FileText size={13} />
+                  <span>View Resume</span>
+                </a>
+                <a
+                  href="/resume24.pdf"
+                  download="Mayank_Verma_Resume.pdf"
+                  className="p-2 rounded bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 hover:border-white/20 text-white/70 hover:text-white flex items-center justify-center transition-all"
+                  title="Download Resume PDF"
+                  aria-label="Download Resume PDF"
+                >
+                  <Download size={14} />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column: Form (7 cols) */}
+        <div className="lg:col-span-7">
+          <div className="card p-6 sm:p-8">
+            <h3 className="font-display font-medium text-base text-[#F5F5F5] mb-5">
               Send a message
             </h3>
 
-            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              {/* Name row */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
-                <div>
-                  <label htmlFor="firstName" style={labelStyle}>First Name</label>
-                  <input
-                    id="firstName"
-                    name="firstName"
-                    value={formData.firstName}
-                    onChange={handleChange}
-                    placeholder="First"
-                    required
-                    style={inputStyle}
-                    onFocus={e => {
-                      (e.target as HTMLInputElement).style.borderColor = 'var(--brand)';
-                      (e.target as HTMLInputElement).style.boxShadow = '0 0 0 3px color-mix(in srgb, var(--brand) 15%, transparent)';
-                    }}
-                    onBlur={e => {
-                      (e.target as HTMLInputElement).style.borderColor = 'var(--border)';
-                      (e.target as HTMLInputElement).style.boxShadow = 'none';
-                    }}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="lastName" style={labelStyle}>Last Name</label>
-                  <input
-                    id="lastName"
-                    name="lastName"
-                    value={formData.lastName}
-                    onChange={handleChange}
-                    placeholder="Last"
-                    required
-                    style={inputStyle}
-                    onFocus={e => {
-                      (e.target as HTMLInputElement).style.borderColor = 'var(--brand)';
-                      (e.target as HTMLInputElement).style.boxShadow = '0 0 0 3px color-mix(in srgb, var(--brand) 15%, transparent)';
-                    }}
-                    onBlur={e => {
-                      (e.target as HTMLInputElement).style.borderColor = 'var(--border)';
-                      (e.target as HTMLInputElement).style.boxShadow = 'none';
-                    }}
-                  />
+            <form onSubmit={handleSubmit} className="space-y-5">
+              {/* Reason Selector */}
+              <div>
+                <label className="block text-xs font-medium text-white/60 mb-2">
+                  Topic of interest
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {REASONS.map(r => {
+                    const isSelected = formData.reason === r;
+                    return (
+                      <button
+                        key={r}
+                        type="button"
+                        onClick={() => setFormData(p => ({ ...p, reason: r }))}
+                        className={`p-2.5 text-xs text-left rounded border transition-all ${
+                          isSelected
+                            ? 'bg-[#B6FF00]/12 text-[#B6FF00] font-medium border-[#B6FF00]/40'
+                            : 'bg-white/[0.02] text-white/70 border-white/8 hover:border-white/16 hover:text-white'
+                        }`}
+                      >
+                        {r}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* Email */}
-              <div>
-                <label htmlFor="email" style={labelStyle}>Email</label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="you@example.com"
-                  required
-                  style={inputStyle}
-                  onFocus={e => {
-                    (e.target as HTMLInputElement).style.borderColor = 'var(--brand)';
-                    (e.target as HTMLInputElement).style.boxShadow = '0 0 0 3px color-mix(in srgb, var(--brand) 15%, transparent)';
-                  }}
-                  onBlur={e => {
-                    (e.target as HTMLInputElement).style.borderColor = 'var(--border)';
-                    (e.target as HTMLInputElement).style.boxShadow = 'none';
-                  }}
-                />
-              </div>
+              {/* Name & Email Row */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="name" className="block text-xs font-medium text-white/60 mb-1.5">
+                    Your name
+                  </label>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Alex Mercer"
+                    className="w-full px-3.5 py-2.5 rounded bg-white/[0.03] border border-white/10 text-white text-sm outline-none focus:border-white/30 transition-colors placeholder:text-white/25"
+                  />
+                </div>
 
-              {/* Reason chips */}
-              <div>
-                <span style={labelStyle}>Reason</span>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
-                  {REASONS.map(r => (
-                    <button
-                      key={r}
-                      type="button"
-                      onClick={() => setFormData(p => ({ ...p, reason: r }))}
-                      style={{
-                        padding: '0.35rem 0.75rem',
-                        borderRadius: '999px',
-                        border: '1px solid',
-                        borderColor: formData.reason === r ? 'var(--brand)' : 'var(--border)',
-                        backgroundColor: formData.reason === r ? 'var(--brand-subtle)' : 'transparent',
-                        color: formData.reason === r ? 'var(--brand-text)' : 'var(--text-secondary)',
-                        fontSize: '0.76rem',
-                        fontWeight: 500,
-                        cursor: 'pointer',
-                        transition: 'all 0.15s ease',
-                        fontFamily: 'inherit',
-                      }}
-                    >
-                      {r}
-                    </button>
-                  ))}
+                <div>
+                  <label htmlFor="email" className="block text-xs font-medium text-white/60 mb-1.5">
+                    Your email
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="alex@example.com"
+                    className="w-full px-3.5 py-2.5 rounded bg-white/[0.03] border border-white/10 text-white text-sm outline-none focus:border-white/30 transition-colors placeholder:text-white/25"
+                  />
                 </div>
               </div>
 
               {/* Message */}
               <div>
-                <label htmlFor="message" style={labelStyle}>Message</label>
+                <label htmlFor="message" className="block text-xs font-medium text-white/60 mb-1.5">
+                  Message
+                </label>
                 <textarea
                   id="message"
                   name="message"
+                  required
+                  rows={5}
                   value={formData.message}
                   onChange={handleChange}
-                  rows={4}
-                  placeholder="Tell me about what you're working on..."
-                  required
-                  style={{ ...inputStyle, resize: 'vertical', minHeight: '100px' }}
-                  onFocus={e => {
-                    (e.target as HTMLTextAreaElement).style.borderColor = 'var(--brand)';
-                    (e.target as HTMLTextAreaElement).style.boxShadow = '0 0 0 3px color-mix(in srgb, var(--brand) 15%, transparent)';
-                  }}
-                  onBlur={e => {
-                    (e.target as HTMLTextAreaElement).style.borderColor = 'var(--border)';
-                    (e.target as HTMLTextAreaElement).style.boxShadow = 'none';
-                  }}
+                  placeholder="Share details about your team, role scope, or project goals..."
+                  className="w-full p-3.5 rounded bg-white/[0.03] border border-white/10 text-white text-sm outline-none focus:border-white/30 transition-colors placeholder:text-white/25 resize-y min-h-[120px]"
                 />
               </div>
 
-              {/* Status */}
+              {/* Status Message */}
               {submitStatus.type && (
                 <div
-                  style={{
-                    padding: '0.65rem 0.85rem',
-                    borderRadius: '8px',
-                    fontSize: '0.82rem',
-                    backgroundColor: submitStatus.type === 'success'
-                      ? 'rgba(34,197,94,0.1)'
-                      : 'rgba(239,68,68,0.1)',
-                    color: submitStatus.type === 'success' ? '#16a34a' : '#dc2626',
-                    border: `1px solid ${submitStatus.type === 'success' ? 'rgba(34,197,94,0.25)' : 'rgba(239,68,68,0.25)'}`,
-                  }}
+                  className={`p-3 text-xs rounded border ${
+                    submitStatus.type === 'success'
+                      ? 'bg-[#B6FF00]/10 border-[#B6FF00]/30 text-[#B6FF00]'
+                      : 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+                  }`}
                 >
                   {submitStatus.message}
                 </div>
               )}
 
-              {/* Submit */}
+              {/* Submit CTA */}
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="btn-primary"
-                style={{
-                  width: '100%',
-                  justifyContent: 'center',
-                  fontSize: '0.85rem',
-                  padding: '0.6rem',
-                  opacity: isSubmitting ? 0.7 : 1,
-                  cursor: isSubmitting ? 'not-allowed' : 'pointer',
-                }}
+                className="btn-accent w-full justify-center text-sm py-3 font-semibold"
               >
-                {isSubmitting ? 'Sending…' : <><Send size={13} strokeWidth={2} /> Send Message</>}
+                {isSubmitting ? (
+                  <span>Sending message...</span>
+                ) : (
+                  <>
+                    <Send size={14} />
+                    <span>Send Message</span>
+                  </>
+                )}
               </button>
             </form>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
